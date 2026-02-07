@@ -3,7 +3,7 @@ import React from 'react'
 const AddProduct = () => {
   return (
     <div>
-        <form className='w-screen h-screen '>
+        <form className='w-screen h-screen'>
             <div className='flex justify-between items-center px-20 py-5'>
             <h1 className='text-5xl font-bold'>Add product</h1>
             <a className='px-5 py-3 bg-blue-700 rounded-sm' href="/">Back</a>
