@@ -35,6 +35,7 @@ export const deleteProduct = async (id) => { // make function muy del mean param
     const response = await api.delete(`/products/${id}`);//declear respone muy jab yk value pi http://127.0.0.1:8000/api/products/id dal jol knong respone
 
     if (response.status === 200) {  // ber statuse = 200 mean ney tha ber response not error
+      alert("Product Deleted Successfull") // Alert tell user Delete success full
       getProducts();                // Show All product List again
     }
   } catch (error) {
@@ -42,3 +43,34 @@ export const deleteProduct = async (id) => { // make function muy del mean param
     throw error;
   }
 };
+
+
+// ======================= [HARDER] ========================
+export const createProduct = async (data) => {
+  try {
+    let response = await api.post('/products', data); 
+
+    if (response.status === 201) {
+      return true;
+    }
+  } catch (error) {
+    console.error("Error creating product:", error);
+    return false;
+  }
+};
+
+export const getProductById = async (id) => {
+  const res = await api.get(`/products/${id}`);
+  return res.data.data;
+};
+
+export const updateProduct = async (id, data) => {
+  try {
+    const res = await api.post(`/products/${id}`, data);
+    if (res.status === 200) return true;
+  } catch (e) {
+    console.error(e);
+    return false;
+  }
+};
+//========================================================

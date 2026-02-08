@@ -11,7 +11,7 @@ function AppRoute() {
             <Route path='/' element={<Master/>}>Home  {/* This is Master Router */}
             <Route index element={<ProductList/>}/>   {/* This is Sub Router -> Outlet*/}
             <Route path='/create' element={<AddProduct/>}/>
-            <Route path='/edit/id' element={<EditProduct/>}/>
+            <Route path='/edit/:id' element={<EditProduct/>}/>
             </Route>
         </Routes>
     </div>
